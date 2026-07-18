@@ -2,6 +2,7 @@ package com.vishal.complaintsystem.service;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,9 @@ public class EmailService {
     @Autowired
     private JavaMailSender mailSender;
 
+    @Value("${spring.mail.username}")
+    private String fromEmail;
+
     // ==========================
     // OTP EMAIL
     // ==========================
@@ -31,8 +35,7 @@ public class EmailService {
     MimeMessageHelper helper = new MimeMessageHelper(message);
 
     System.out.println("Setting From");
-
-    helper.setFrom("urbanresolve.support1@gmail.com");
+        helper.setFrom(fromEmail);
 
     System.out.println("Setting To");
 
@@ -69,8 +72,7 @@ public class EmailService {
 
         MimeMessageHelper helper =
                 new MimeMessageHelper(message, true);
-
-        helper.setFrom("urbanresolve.support1@gmail.com" );
+helper.setFrom(fromEmail);
         helper.setTo(toEmail);
 
         helper.setSubject(
